@@ -134,6 +134,12 @@ Without scikit-fmm the Kline tests are skipped, and `-ra` lists them. CI runs th
 3.12 and 3.14, with and without scikit-fmm. `mkdocs build --strict` fails on warnings such as
 broken links.
 
+## Benchmarks
+
+`benchmarks/run.py` times the CPU methods and measures their peak memory, on synthetic volumes or
+on a `.npy` volume of your own. It is not part of the package and does not run in CI. See
+[benchmarks/README.md](benchmarks/README.md) for how to run it and read its output.
+
 ## Documentation
 
 The site at https://www.helia-gohar.com/MicroVasc-Review/ is built with MkDocs from `docs/` and
