@@ -70,7 +70,7 @@ class SegmentationMetrics:
 
     def accuracy(self) -> float:
         """
-        Accuracy: (TP + TN) / number of voxels. Not used in the paper.
+        Accuracy: (TP + TN) / number of voxels.
 
         Returns:
             Accuracy in [0, 1]. 0.0 for arrays with no voxels.
@@ -79,7 +79,7 @@ class SegmentationMetrics:
 
     def specificity(self) -> float:
         """
-        Specificity, also called true negative rate: TN / (TN + FP). Not used in the paper.
+        Specificity, also called true negative rate: TN / (TN + FP).
 
         Returns:
             Specificity in [0, 1]. 0.0 when the ground truth has no background voxels.
@@ -88,7 +88,7 @@ class SegmentationMetrics:
 
     def fall_out(self) -> float:
         """
-        Fall-out, also called false positive rate: FP / (FP + TN). Not used in the paper.
+        Fall-out, also called false positive rate: FP / (FP + TN).
 
         Returns:
             Fall-out in [0, 1]. 0.0 when the ground truth has no background voxels.

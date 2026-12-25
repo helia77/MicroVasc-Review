@@ -35,7 +35,7 @@ drag to rotate it.
 | Page | Contents |
 |---|---|
 | [Binarization](binarize.md) | Otsu, Frangi, Beyond Frangi and OOF, `binarize` options, external methods |
-| [Skeletonization](skeleton.md) | Lee, Palágyi, Kline and Kerautret, `skeleton` options, settings used in the paper |
+| [Skeletonization](skeleton.md) | Lee, Palágyi, Kline and Kerautret, `skeleton` options, example settings |
 | [Metrics](metrics.md) | Jaccard, Dice, precision, recall, and NetMets with per-input scales |
 | [Parameter optimization](optimization.md) | Slurm sweeps for alpha, c, beta and tau, and J = F / (2 - F) |
 | [Data conversion](data.md) | NWT, OBJ, OFF, NRRD and image stack helpers in `microvasc.data` |

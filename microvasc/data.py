@@ -348,9 +348,8 @@ def npy2off(volume: Union[np.ndarray, str, os.PathLike], output_name: Union[str,
     Write the surface mesh of a binarized volume as an OFF file, the input of the Kerautret
     method.
 
-    The mesh comes from marching cubes on the binarized volume, as described in the paper.
-    The paper does not give the exact mesh settings. Vertex coordinates are in array axis
-    order, times `spacing`. With the default spacing they are in voxels. The Kerautret
+    The mesh comes from marching cubes on the binarized volume. Vertex coordinates are in array
+    axis order, times `spacing`. With the default spacing they are in voxels. The Kerautret
     distances, such as its radius, are in the same units as the mesh.
 
     Args:

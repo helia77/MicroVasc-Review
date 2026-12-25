@@ -32,8 +32,8 @@ Bioinformatics 13(Suppl 8):S7, 2012. For two sets of curves A and B,
 
 where L is the total length of A, d(x, B) is the distance from x to the closest point on B and
 sigma is the sensitivity. For a test skeleton T and a ground truth G, precision is M(T, G), the
-fraction of T close to G, and recall is M(G, T), the fraction of G found in T. The paper uses
-sigma = 1 um.
+fraction of T close to G, and recall is M(G, T), the fraction of G found in T. Give sigma
+in the same units as the coordinates, for example 1 um.
 
 `netmets(ground_truth, test)` returns (P, R). The ground truth comes first, as in
 `SegmentationMetrics(ground_truth, prediction)`.

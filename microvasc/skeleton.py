@@ -212,8 +212,7 @@ class Skeletonizer:
         """
         Kline's fast marching centerline extraction from a single root. Needs scikit-fmm.
 
-        This follows the code used for the paper, which is based on poreture
-        (https://github.com/TLKline/poreture, BSD 3-clause license, see
+        Based on poreture (https://github.com/TLKline/poreture, BSD 3-clause license, see
         THIRD_PARTY_NOTICES.md). It differs from poreture's kline_vessel in two ways. Both
         fast marches use an all-ones speed array over the bounding box (np.ones_like(phi)),
         and the distance map is computed from it; poreture uses the vessel mask

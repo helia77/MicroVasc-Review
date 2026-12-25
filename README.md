@@ -33,9 +33,7 @@ The models can be rotated in 3D on the [documentation home page](https://www.hel
 
 Kerautret calls the external CDCVAM program, which must be built separately. See [Skeletonization](https://www.helia-gohar.com/MicroVasc-Review/skeleton/).
 
-The paper evaluates these methods on KESM, LSFM, and micro-CT data.
-
-The package includes a subset of the methods compared in the paper. U-Net, nnU-Net, Tagliasacchi, and Antiga are not included. The documentation lists them, with links to their implementations where available.
+U-Net, nnU-Net, Tagliasacchi, and Antiga are not included. The documentation links to their implementations.
 
 ## Installation
 
@@ -102,7 +100,7 @@ The documentation is also published at https://www.helia-gohar.com/MicroVasc-Rev
 | Page | Contents |
 |---|---|
 | [Binarization](https://www.helia-gohar.com/MicroVasc-Review/binarize/) | Otsu, Frangi, Beyond Frangi, OOF, CLI options, and external methods |
-| [Skeletonization](https://www.helia-gohar.com/MicroVasc-Review/skeleton/) | Lee, Palágyi, Kline, Kerautret, CLI options, and paper settings |
+| [Skeletonization](https://www.helia-gohar.com/MicroVasc-Review/skeleton/) | Lee, Palágyi, Kline, Kerautret, CLI options, and example settings |
 | [Metrics](https://www.helia-gohar.com/MicroVasc-Review/metrics/) | Jaccard, Dice, precision, recall, and NetMets |
 | [Parameter optimization](https://www.helia-gohar.com/MicroVasc-Review/optimization/) | Slurm sweeps for the Frangi and Beyond Frangi parameters |
 | [Data conversion](https://www.helia-gohar.com/MicroVasc-Review/data/) | NWT, OBJ, OFF, NRRD, and image stack utilities |

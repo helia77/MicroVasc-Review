@@ -8,17 +8,17 @@ from microvasc.metrics.geometry import SegmentationMetrics
 
 
 def alpha_c_ranges(num_values):
-    alpha_range = np.linspace(0, 2, num_values)     # used 100 in the paper  TODO(Helia): confirm
-    c_range = np.linspace(0, 50, num_values)        # used 100 in the paper  TODO(Helia): confirm
+    alpha_range = np.linspace(0, 2, num_values)
+    c_range = np.linspace(0, 50, num_values)
     return alpha_range, c_range
 
 def beta_range(num_values):
-    beta_range = np.linspace(0, 1, num_values)                                  # 500 in the paper  TODO(Helia): confirm
-    beta_range = np.concatenate((beta_range, np.linspace(1, 15, 201)[1:]))      # total of 500 elements  TODO(Helia): confirm
+    beta_range = np.linspace(0, 1, num_values)
+    beta_range = np.concatenate((beta_range, np.linspace(1, 15, 201)[1:]))
     return beta_range
 
 def tau_range(num_values):
-    return np.linspace(0, 1.0, num_values)                                      # used 100 in the paper  TODO(Helia): confirm
+    return np.linspace(0, 1.0, num_values)
 
 def job_count(parameter, num_values, step):
     """

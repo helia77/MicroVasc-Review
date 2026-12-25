@@ -8,10 +8,10 @@ title: "Blood vessel segmentation (binarization)"
 <model-viewer id="viewer-segmentation" src="https://www.helia-gohar.com/data/mesh/ground_segmentation.glb" alt="3D model of a segmented microvascular network" camera-controls shadow-intensity="1" scale="-1 1 -1" style="width: 100%; height: 400px"></model-viewer>
 </div>
 
-`binarize` implements five of the binarization methods from the paper: Otsu's thresholding in
-2D and 3D, Frangi vesselness, Beyond Frangi and optimally oriented flux (OOF). Each subcommand
-reads a 3D `.npy` volume with `--input` and writes a `.npy` file to `--output`. Use
-`--background white` for dark vessels on a bright background; the default is `black`.
+`binarize` has five methods: Otsu's thresholding in 2D and 3D, Frangi vesselness, Beyond Frangi
+and optimally oriented flux (OOF). Each subcommand reads a 3D `.npy` volume with `--input` and
+writes a `.npy` file to `--output`. Use `--background white` for dark vessels on a bright
+background; the default is `black`.
 
 Run `binarize <method> --help` for all options.
 
@@ -41,8 +41,8 @@ binarize frangi \
   --threshold otsu3d
 ```
 
-The paper's baseline Frangi settings use c equal to half of the maximum Hessian norm. This code
-takes c as an explicit value and does not compute it.
+A common choice for c is half of the maximum Hessian norm (Frangi et al., 1998). It is not computed
+for you, so pass the value with `--c`.
 
 ## Beyond Frangi: `bfrangi`
 
@@ -107,7 +107,7 @@ parameters can be tuned with the scripts described in [Parameter optimization](o
 
 ## External binarization methods
 
-The paper also covers methods that are not implemented here:
+These methods are not implemented here:
 
 * **U-Net**: [https://github.com/MrMras/CNN](https://github.com/MrMras/CNN)
 * **nnU-Net**: [https://github.com/MIC-DKFZ/nnunet](https://github.com/MIC-DKFZ/nnunet)

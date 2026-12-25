@@ -8,8 +8,8 @@ title: "Vessel skeletonization and centerline extraction"
 <model-viewer id="viewer-centerline" src="https://www.helia-gohar.com/data/mesh/ground_centerline.glb" alt="3D model of a microvascular network centerline" camera-controls shadow-intensity="1" scale="-1 1 -1" style="width: 100%; height: 400px"></model-viewer>
 </div>
 
-`skeleton` implements four of the skeletonization methods from the paper: Lee thinning, Palágyi
-thinning, Kline's fast marching method, and a wrapper around the external Kerautret program.
+`skeleton` has four methods: Lee thinning, Palágyi thinning, Kline's fast marching method, and a
+wrapper around the external Kerautret program.
 
 `lee`, `palagyi` and `kline` read a binarized `.npy` volume (any nonzero voxel is foreground) and
 write a uint8 `.npy` skeleton of 0 and 1 with the same shape.
@@ -40,20 +40,19 @@ skeleton palagyi --input path/to/binary.npy --output path/to/skeleton.npy
 Kline's fast marching centerline extraction. It needs the `kline` extra
 (`pip install -e ".[kline]"`). `--root` is the index of the root voxel along array axes 0, 1 and 2
 and must be a vessel voxel. `--dist-map-weight` is the distance map weight (default 6) and
-`--min-branch-to-root` the minimum distance from an endpoint to the root, in voxels (default 10). These are the settings used
-for the KESM volume in the paper:
+`--min-branch-to-root` the minimum distance from an endpoint to the root, in voxels (default 10).
 
 ```bash
 skeleton kline \
   --input path/to/binary.npy \
   --output path/to/centerline.npy \
   --root 95 76 35 \
-  --dist-map-weight 19.25 \
-  --min-branch-to-root 10.11
+  --dist-map-weight 6 \
+  --min-branch-to-root 10
 ```
 
-With a distance map weight of 19.25 the result depends on floating point rounding, so the skeleton
-can differ between machines or library builds. Smaller weights, like the default 6, are stable.
+With a large distance map weight, such as 19.25, the result depends on floating point rounding and
+can differ between machines. The default of 6 is stable.
 
 The method is based on [poreture](https://github.com/TLKline/poreture), but both fast marches use
 an all-ones speed array where poreture uses the vessel mask.
@@ -78,8 +77,7 @@ make
 
 Usage:
 
-The input meshes in the paper were `binary_<name>.off`, made from the binarized volumes. This
-example uses the KESM settings from the table below:
+This example uses the KESM row of the table below:
 
 ```bash
 # Make the OFF mesh from a binarized volume (marching cubes)
@@ -93,10 +91,10 @@ skeleton kerautret \
 # Writes treeVertex.sdp, treeEdges.sdp, treeRadius.sdp and tree.obj in path/to/out/
 ```
 
-`--radius` is the accumulation distance. The paper sets it slightly larger than the radius of the
-largest vessels.
+`--radius` is the accumulation distance. Set it slightly larger than the radius of the largest
+vessels.
 
-Settings used in the paper:
+Example settings for three microvascular volumes, in the coordinate units of the input mesh:
 
 | Dataset  | `--dilate-dist` | `--delta-g` | `--radius` | `--threshold` |
 |----------|-----------------|-------------|------------|---------------|
@@ -104,8 +102,7 @@ Settings used in the paper:
 | LSFM     | 1.0             | 3.1         | 0.7        | 0.5           |
 | micro-CT | 1.1             | 2.75        | 0.8        | 0.6           |
 
-Values are as used in the paper, in the coordinate units of the input mesh. Without the options,
-the defaults are 2.0, 3.0, 10.0 and 0.5, as in CDCVAM.
+Without the options, the defaults are 2.0, 3.0, 10.0 and 0.5, as in CDCVAM.
 
 ## Python
 
@@ -115,7 +112,7 @@ from microvasc.skeleton import Skeletonizer
 ske = Skeletonizer()
 skeleton = ske.lee(mask)
 skeleton = ske.palagyi(mask)
-centerline = ske.kline(mask, (95, 76, 35), dist_map_weight=19.25, min_branch_to_root=10.11)
+centerline = ske.kline(mask, (95, 76, 35), dist_map_weight=6, min_branch_to_root=10)
 obj_path = ske.kerautret("path/to/centerLineGeodesicGraph", "path/to/mesh.off", "path/to/out/tree")
 ```
 
@@ -123,11 +120,11 @@ All arguments and return values are listed in the [API reference](api/skeleton.m
 
 ## External skeletonization methods
 
-The paper also covers methods that are not implemented here:
+These methods are not implemented here:
 
 * **Mean curvature flow (Tagliasacchi)**: [https://github.com/taiya/starlab-mcfskel](https://github.com/taiya/starlab-mcfskel).
   `microvasc.data.cg2obj` converts its CG output to OBJ (see [Data conversion](data.md)).
-* **Voronoi-based (Antiga)**: see the paper.
+* **Voronoi-based (Antiga)**: [https://vmtk.github.io](https://vmtk.github.io/)
 * **3D Slicer**: [https://www.slicer.org](https://www.slicer.org)
 
 Skeletons are evaluated with NetMets, see [Metrics](metrics.md).
