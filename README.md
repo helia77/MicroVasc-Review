@@ -1,13 +1,15 @@
-# microvasc
+# microvasc: blood vessel segmentation and skeletonization in Python
 
-Segmentation, skeletonization, and evaluation of 3D microvascular networks in Python.
+Segment 3D images of vascular networks, extract the vessel centerlines, and compare the results with a ground truth.
 
 [![PyPI](https://img.shields.io/pypi/v/microvasc)](https://pypi.org/project/microvasc/)
 [![Downloads](https://static.pepy.tech/badge/microvasc)](https://pepy.tech/project/microvasc)
 [![tests](https://github.com/helia77/MicroVasc-Review/actions/workflows/ci.yml/badge.svg)](https://github.com/helia77/MicroVasc-Review/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933580.svg)](https://doi.org/10.5281/zenodo.23933580)
 
-Companion code for [Segmentation and modeling of large-scale microvascular networks: a survey](https://doi.org/10.3389/fbinf.2025.1645520) (Frontiers in Bioinformatics, 2025).
+`microvasc` has classic vessel filters (Frangi, Beyond Frangi, optimally oriented flux), Otsu thresholding, four skeletonization methods, and metrics for both steps. It was built for microvascular networks and tested on microscopy and micro-CT images.
+
+It is the companion code for [Segmentation and modeling of large-scale microvascular networks: a survey](https://doi.org/10.3389/fbinf.2025.1645520) (Frontiers in Bioinformatics, 2025).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/helia77/MicroVasc-Review/main/docs/overview.png" alt="Overview of the binarization, skeletonization and evaluation steps" width="100%" />

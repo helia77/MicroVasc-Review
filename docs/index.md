@@ -1,7 +1,14 @@
-# microvasc
+---
+title: "microvasc: blood vessel segmentation and skeletonization in Python"
+---
 
-Python code to binarize 3D images of microvascular networks, skeletonize the binary volumes, and
-evaluate both against a ground truth. It is the code for the survey paper cited below.
+# microvasc: blood vessel segmentation and skeletonization in Python
+
+Segment 3D images of vascular networks, extract the vessel centerlines, and compare the results with a ground truth.
+
+`microvasc` has classic vessel filters (Frangi, Beyond Frangi, optimally oriented flux), Otsu thresholding, four skeletonization methods, and metrics for both steps. It was built for microvascular networks and tested on microscopy and micro-CT images.
+
+It is the companion code for [Segmentation and modeling of large-scale microvascular networks: a survey](https://doi.org/10.3389/fbinf.2025.1645520) (Frontiers in Bioinformatics, 2025).
 
 ```bash
 pip install microvasc

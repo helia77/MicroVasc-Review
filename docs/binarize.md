@@ -1,4 +1,8 @@
-# Binarization
+---
+title: "Blood vessel segmentation (binarization)"
+---
+
+# Blood vessel segmentation (binarization)
 
 <div>
 <model-viewer id="viewer-segmentation" src="https://www.helia-gohar.com/data/mesh/ground_segmentation.glb" alt="3D model of a segmented microvascular network" camera-controls shadow-intensity="1" scale="-1 1 -1" style="width: 100%; height: 400px"></model-viewer>

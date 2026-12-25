@@ -1,4 +1,8 @@
-# Skeletonization
+---
+title: "Vessel skeletonization and centerline extraction"
+---
+
+# Vessel skeletonization and centerline extraction
 
 <div>
 <model-viewer id="viewer-centerline" src="https://www.helia-gohar.com/data/mesh/ground_centerline.glb" alt="3D model of a microvascular network centerline" camera-controls shadow-intensity="1" scale="-1 1 -1" style="width: 100%; height: 400px"></model-viewer>

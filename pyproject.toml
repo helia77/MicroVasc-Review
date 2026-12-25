@@ -5,11 +5,31 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "microvasc"
 version = "0.3.0"
-description = "Segmentation and skeletonization of large-scale microvascular networks"
+description = "Blood vessel segmentation and skeletonization for 3D vascular and microvascular networks"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Helya Goharbavang" }]
+keywords = [
+    "blood vessel segmentation",
+    "vascular network",
+    "vasculature",
+    "microvasculature",
+    "skeletonization",
+    "centerline extraction",
+    "vesselness",
+    "Frangi filter",
+    "optimally oriented flux",
+    "3D image analysis",
+    "microscopy",
+    "micro-CT",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
 requires-python = ">=3.9"
 dependencies = [
     "numpy>=1.21",
