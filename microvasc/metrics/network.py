@@ -16,7 +16,7 @@ of at most sigma / 10 along each segment, and d is the exact distance to the nea
 of B. The NetMets software measures d between sample points instead, so values may differ
 slightly from it.
 
-Coordinates and sigma must use the same unit (um in the paper, which uses sigma = 1 um).
+Coordinates and sigma must use the same unit, for example um for both.
 """
 import itertools
 from typing import TYPE_CHECKING, Tuple, Union
@@ -109,8 +109,7 @@ def voxel_skeleton_to_segments(mask: np.ndarray, voxel_size: ArrayLike = 1.0) ->
 
     Where three or more voxels touch each other (junctions, some diagonal steps), all pairs are
     joined, so small triangles add some length. An isolated voxel becomes a zero-length segment:
-    it can be matched, but adds no length. The paper does not describe how voxel skeletons were
-    converted, so values from this conversion are not expected to equal the published ones.
+    it can be matched, but adds no length.
 
     Args:
         mask: 3D skeleton. Any nonzero voxel is part of it.
@@ -209,7 +208,8 @@ def netmets_similarity(a: Union["NWT", ArrayLike], b: Union["NWT", ArrayLike],
     Args:
         a: Network to measure, as accepted by `as_segments`.
         b: Network it is compared with, as accepted by `as_segments`.
-        sigma: Sensitivity, in the unit of the scaled coordinates (the paper uses 1 um).
+        sigma: Sensitivity, the width of the Gaussian weight on the distance between the
+            networks. Same unit as the scaled coordinates, for example 1.0 for coordinates in um.
         scale_a: Factor that converts the coordinates of a to the unit of sigma (for example
             the voxel size in um), a number or one value per axis.
         scale_b: The same for b.
@@ -270,7 +270,8 @@ def netmets(ground_truth: Union["NWT", ArrayLike], test: Union["NWT", ArrayLike]
         ground_truth: Ground truth network, as accepted by `as_segments`.
         test: Test network, as accepted by `as_segments`, with the same axis order as the
             ground truth.
-        sigma: Sensitivity, in the unit of the scaled coordinates (the paper uses 1 um).
+        sigma: Sensitivity, the width of the Gaussian weight on the distance between the
+            networks. Same unit as the scaled coordinates, for example 1.0 for coordinates in um.
         truth_scale: Factor that converts the ground truth coordinates to the unit of sigma
             (for example its voxel size in um), a number or one value per axis.
         test_scale: The same for the test network.
