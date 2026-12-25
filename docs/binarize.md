@@ -5,14 +5,11 @@
 </div>
 
 `binarize` implements five of the binarization methods from the paper: Otsu's thresholding in
-2D and 3D, Frangi vesselness, Beyond Frangi and optimally oriented flux (OOF). All subcommands
-read a 3D `.npy` volume and write a `.npy` file.
+2D and 3D, Frangi vesselness, Beyond Frangi and optimally oriented flux (OOF). Each subcommand
+reads a 3D `.npy` volume with `--input` and writes a `.npy` file to `--output`. Use
+`--background white` for dark vessels on a bright background; the default is `black`.
 
-| Option | Meaning |
-|---|---|
-| `--input` | input volume (`.npy`) |
-| `--output` | output file (`.npy`) |
-| `--background` | `black` (default) for bright vessels on a dark background, `white` for dark vessels on a bright background |
+Run `binarize <method> --help` for all options.
 
 ## Otsu: `otsu3d` and `otsu2d`
 
@@ -57,32 +54,12 @@ binarize bfrangi \
   --threshold otsu3d
 ```
 
-The regularization uses tau times the largest |lambda3| at each scale, taken before the sign is
-flipped for the background. Jerman's reference implementation
-([JermanEnhancementFilter](https://github.com/timjerman/JermanEnhancementFilter)) uses the signed
-maximum after the flip, so results can differ between the two.
-
 ## Optimally oriented flux: `oof`
 
-Optimally oriented flux (Law and Chung, ECCV 2008), ported from Law's MATLAB `oof3response`. At
-each radius the response is the eigenvalue of the oriented flux matrix with the largest
-magnitude. Radii are compared with the curvilinear normalization of Law et al. (ECCV 2012), and
-each voxel keeps the signed response with the largest magnitude over the radii. Vessels are
-positive for either background: for `white` the volume is negated first.
-
-| Option | Meaning |
-|---|---|
-| `--radii` | radii, in the units of `--spacing` (voxels with the default) |
-| `--sigma` | Gaussian smoothing, in the units of `--spacing` (default 1) |
-| `--spacing` | voxel size along axes 0, 1 and 2, as one number or 3 values (default 1) |
-| `--threshold` | `otsu2d`, `otsu3d` or a number t (output > t). Without it the float response is saved |
-| `--no-pad` | do not pad the volume before the FFT |
-
-* The normalization needs min(radii) >= sigma. Otherwise the surface area normalization of Law
-  and Chung (2008) is used, with a warning, as in Law's code.
-* Masks are uint8. Otsu treats the response as bright on black for either background.
-* Each side is padded by ceil((max(radii) + 3 sigma) / spacing) voxels, mirrored, so the FFT
-  does not wrap around at the border. `--no-pad` turns this off.
+Optimally oriented flux (Law and Chung, ECCV 2008), ported from Law's MATLAB `oof3response`.
+`--radii` sets the radii in voxels, or in the units of `--spacing` if you give the voxel size.
+Without `--threshold` the output is the float response, positive on vessels for either
+background. With `--threshold otsu2d`, `otsu3d` or a number, the output is a uint8 mask.
 
 ```bash
 binarize oof \
@@ -97,9 +74,6 @@ binarize oof \
   --spacing 1 1 0.75 \
   --threshold 2
 ```
-
-In Python, the options are the arguments of `Binarizer.oof`: `radii`, `sigma`, `spacing`,
-`threshold` (None, `'otsu2d'`, `'otsu3d'` or a number) and `pad`.
 
 The port is tested against reference output from Law's MATLAB code on crops of a KESM and a
 micro-CT volume.
@@ -133,65 +107,3 @@ The paper also covers methods that are not implemented here:
 
 * **U-Net**: [https://github.com/MrMras/CNN](https://github.com/MrMras/CNN)
 * **nnU-Net**: [https://github.com/MIC-DKFZ/nnunet](https://github.com/MIC-DKFZ/nnunet)
-
-### U-Net
-
-Installation:
-
-```bash
-# Requirements
-# Python 3.12+
-# PyTorch, NumPy, OpenCV, tqdm, scipy, matplotlib
-git clone https://github.com/MrMras/CNN.git
-cd CNN
-
-conda env create -n cnn -f environment.yml
-conda activate cnn
-```
-
-Usage:
-
-```bash
-# Upload .npy files under   ./unprocessed_data/{name_of_dataset}
-# Change the path to these files in ./create_volume_from_npy.py
-python ./create_volume_from_npy.py
-# Should create a folder ./data/{name_of_dataset} and add 2 files in there.
-
-cd ./model/       # change the paths in ./model.py to ./data/{name_of_dataset}/{files}
-python ./model.py EPOCHS -c
-#  Model will save the model under ./saved_models/{name_of_dataset}/model_for_vasc3d{random id}.pth.
-
-cd ../            # specify the path for the trained model and the path to the target volume (line 64)
-python ./run_model.py
-# Binary and probability maps are saved in ./processed_npy/ and ./probability_npy/
-```
-
-### nnU-Net
-
-Installation:
-
-```bash
-conda create -n nnunet python=3.9.*
-conda activate nnunet
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
-pip install nnunetv2
-
-# on Windows, use: set nnUNet_raw=path\to\nnUNet_raw (and the same for the other two)
-export nnUNet_raw=path/to/nnUNet_raw
-export nnUNet_preprocessed=path/to/nnUNet_preprocessed
-export nnUNet_results=path/to/nnUNet_results
-```
-
-Usage:
-
-```bash
-# Use the new presets
-nnUNetv2_plan_experiment -d DATASET_ID -pl nnUNetPlannerResEncL
-# Extract fingerprint
-nnUNetv2_plan_and_preprocess -d DATASET_ID --verify_dataset_integrity
-# Train
-nnUNetv2_train DATASET_ID 3d_fullres 0/1/2/3/4 -p nnUNetResEncUNetLPlans
-# Predict
-nnUNetv2_predict -i INPUT_FOLDER -o OUTPUT_FOLDER -d DATASET_ID -c 3d_fullres -p nnUNetResEncUNetLPlans --save_probabilities
-nnUNetv2_apply_postprocessing -i FOLDER_WITH_PREDICTIONS -o OUTPUT_FOLDER --pp_pkl_file POSTPROCESSING_FILE -plans_json PLANS_FILE -dataset_json DATASET_JSON_FILE
-```
