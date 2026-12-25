@@ -5,10 +5,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 ### Added
 
-- Documentation site at https://www.helia-gohar.com/MicroVasc-Review/, built with MkDocs and
-  deployed from `main` by GitHub Actions.
 - `npy2obj` and `npy2off` take a `spacing` argument: the voxel size along array axes 0, 1 and 2,
   as one number or 3 values. Vertices are multiplied by it, so meshes of anisotropic data keep
   their shape. The default 1.0 writes the same files as before.
@@ -23,7 +23,8 @@ All notable changes to this project are documented in this file. The format foll
 - `Binarizer.oof`: optimally oriented flux (Law and Chung, ECCV 2008, with the normalization of
   Law et al., ECCV 2012), a numpy and scipy.fft port of Law's MATLAB `oof3response`. Returns the
   signed response, or a mask with `threshold='otsu2d'`, `'otsu3d'` or a number. Radii are in the
-  units of `spacing`. Vessels are positive for either background.
+  units of `spacing`. Vessels are positive for either background. Law's license is in
+  `THIRD_PARTY_NOTICES.md`.
 - `binarize oof` runs `Binarizer.oof` from the command line, with `--radii`, `--sigma`,
   `--spacing`, `--threshold` (`otsu2d`, `otsu3d` or a number) and `--no-pad`. Without
   `--threshold` the float response is saved.
@@ -200,5 +201,6 @@ All notable changes to this project are documented in this file. The format foll
 - `TPR()` and `FPR()` of the segmentation metrics. Use `recall()` and `fall_out()`.
 - `--ranges` of `parameter_concat`. Array sizes come from the result files.
 
-[Unreleased]: https://github.com/helia77/MicroVasc-Review/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/helia77/MicroVasc-Review/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/helia77/MicroVasc-Review/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/helia77/MicroVasc-Review/releases/tag/v0.2.0
