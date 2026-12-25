@@ -45,14 +45,7 @@ pip install microvasc
 
 The core dependencies are NumPy, SciPy, and scikit-image.
 
-Optional dependencies are available as extras:
-
-| Extra | Installs | Needed for |
-|---|---|---|
-| `kline` | scikit-fmm | `skeleton kline` |
-| `io` | opencv-python, pynrrd, SimpleITK | Image stacks, NRRD files, and resampling in `microvasc.data` |
-| `test` | pytest | Running tests |
-| `all` | All of the above | |
+Extras: `kline` (scikit-fmm, for `skeleton kline`), `io` (opencv-python, pynrrd and SimpleITK, for `microvasc.data`), `test` (pytest) and `all`.
 
 ```bash
 pip install "microvasc[kline]"
@@ -60,16 +53,6 @@ pip install "microvasc[all]"
 ```
 
 On some platforms pip builds scikit-fmm from source, which needs a compiler and Python development headers.
-
-To work on the code, install from a clone:
-
-```bash
-git clone https://github.com/helia77/MicroVasc-Review.git
-cd MicroVasc-Review
-pip install -e .
-```
-
-From a clone, use `pip install -e ".[kline]"` or `pip install -e ".[all]"` for the extras.
 
 ## Quick start
 

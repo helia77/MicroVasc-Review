@@ -39,11 +39,6 @@ sigma = 1 um.
 `SegmentationMetrics(ground_truth, prediction)`.
 All functions are listed in the [API reference](api/metrics_network.md).
 
-The integral uses the midpoint rule with steps of at most sigma / 10, and d is the exact distance
-to the nearest segment of B. The NetMets software measures d between sample points, so values may
-differ slightly from it. When a network has no length, M is 1.0 if the other has no length either
-and 0.0 otherwise.
-
 ### Inputs
 
 A network can be:
@@ -76,7 +71,4 @@ inputs must use the same axis order: `voxel_skeleton_to_segments` returns array 
 
 ### Voxel skeletons
 
-`voxel_skeleton_to_segments` joins every pair of 26-adjacent skeleton voxels with a segment. Where
-three or more voxels touch each other (junctions, some diagonal steps), all pairs are joined, so
-small triangles add some length. The paper does not describe how its voxel skeletons were
-converted, so values from this conversion are not expected to equal the published ones.
+`voxel_skeleton_to_segments` joins every pair of 26-adjacent skeleton voxels with a segment.

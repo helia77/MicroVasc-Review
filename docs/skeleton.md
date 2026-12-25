@@ -31,9 +31,6 @@ used by default. `--templates` selects another table.
 skeleton palagyi --input path/to/binary.npy --output path/to/skeleton.npy
 ```
 
-Axis 0 points east, axis 1 north and axis 2 up. Border points are found once per iteration and
-reused in all 12 subiterations. The paper checks every point again in each subiteration.
-
 ## Kline: `kline`
 
 Kline's fast marching centerline extraction. It needs the `kline` extra
@@ -54,11 +51,8 @@ skeleton kline \
 With a distance map weight of 19.25 the result depends on floating point rounding, so the skeleton
 can differ between machines or library builds. Smaller weights, like the default 6, are stable.
 
-The method follows the code used for the paper, which is based on
-[poreture](https://github.com/TLKline/poreture). It differs from poreture's `kline_vessel` in two
-ways: both fast marches use an all-ones speed array over the bounding box (poreture uses the vessel
-mask), and the `cluster_graph_weight` and `min_branch_length` options are not parameters here
-(poreture reads them but does not use them).
+The method is based on [poreture](https://github.com/TLKline/poreture), but both fast marches use
+an all-ones speed array where poreture uses the vessel mask.
 
 ## Kerautret: `kerautret`
 
