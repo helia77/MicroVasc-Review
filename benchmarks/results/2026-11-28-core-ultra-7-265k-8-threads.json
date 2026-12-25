@@ -1,0 +1,638 @@
+{
+  "machine": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 265K",
+    "logical_cpus": 20,
+    "governors": [
+      "powersave"
+    ],
+    "ram_bytes": 201976320000,
+    "os": "Linux",
+    "os_release": "7.3.4-1-cachyos",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "packages": {
+      "microvasc": "0.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-image": "0.26.0",
+      "scikit-fmm": "2025.6.23"
+    },
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.34.237.2"
+    },
+    "git": {
+      "commit": "391ba36fd2eb46d461f5c98242155541ce5e3749",
+      "dirty": false,
+      "microvasc_from_this_checkout": true
+    },
+    "date_utc": "2026-11-28T22:11:30+00:00"
+  },
+  "settings": {
+    "threads": 8,
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "repeat": 3,
+    "thread_variables": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "BLIS_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ]
+  },
+  "parameters": {
+    "otsu3d": {},
+    "frangi": {
+      "alpha": 0.5,
+      "beta": 0.5,
+      "c": 3,
+      "scales": [
+        1,
+        2,
+        3
+      ]
+    },
+    "bfrangi": {
+      "tau": 0.75,
+      "scales": [
+        1,
+        2,
+        3
+      ]
+    },
+    "oof": {
+      "radii": [
+        1,
+        2,
+        3
+      ],
+      "sigma": 1.0,
+      "spacing": 1.0,
+      "pad": true
+    },
+    "lee": {},
+    "palagyi": {},
+    "kline": {
+      "dist_map_weight": 6,
+      "min_branch_to_root": 10
+    }
+  },
+  "skipped": [],
+  "inputs": [
+    {
+      "name": "synthetic 64^3",
+      "kind": "synthetic",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "dtype": "uint8",
+      "background": "black",
+      "seed": 0,
+      "vessel_fraction": 0.030055999755859375,
+      "root": [
+        5,
+        32,
+        32
+      ],
+      "volume_sha256": "9cd62f87c8ad7ef2ab172ad283287a6a985ff5a4325821606005d16cf8bd2a71",
+      "mask_sha256": "f1c14a8da6dd54347e3be8780c803ce918c22c30fee462ff9db1576cd45a5d4d"
+    },
+    {
+      "name": "synthetic 128^3",
+      "kind": "synthetic",
+      "shape": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "background": "black",
+      "seed": 0,
+      "vessel_fraction": 0.03002166748046875,
+      "root": [
+        5,
+        64,
+        64
+      ],
+      "volume_sha256": "ad22fa61744ea726508310ae5edd3cfc505837524ab6b3ba6230bd93e3a2baad",
+      "mask_sha256": "f1249e854064e67a09f1b637f55692ce9b5fd27e1cb25d693f2f6ca0574d24f0"
+    },
+    {
+      "name": "synthetic 256^3",
+      "kind": "synthetic",
+      "shape": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "background": "black",
+      "seed": 0,
+      "vessel_fraction": 0.03000807762145996,
+      "root": [
+        5,
+        128,
+        128
+      ],
+      "volume_sha256": "9dedf73a3ecf708782f48ead86516a0d4be705838e5f0b220846d29bf43af771",
+      "mask_sha256": "4d1f4ba5e7a90f10b604e7a9b14df6a867352d192ae48d2231e39ab6731046bc"
+    }
+  ],
+  "results": [
+    {
+      "method": "otsu3d",
+      "input": "synthetic 64^3",
+      "median_s": 0.0018934649415314198,
+      "min_s": 0.0018579429015517235,
+      "times_s": [
+        0.001954635023139417,
+        0.0018934649415314198,
+        0.0018579429015517235
+      ],
+      "peak_rss_bytes": 76996608,
+      "baseline_rss_bytes": 72679424,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "frangi",
+      "input": "synthetic 64^3",
+      "median_s": 0.2813977199839428,
+      "min_s": 0.28083256201352924,
+      "times_s": [
+        0.2857715069549158,
+        0.28083256201352924,
+        0.2813977199839428
+      ],
+      "peak_rss_bytes": 144629760,
+      "baseline_rss_bytes": 72765440,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "bfrangi",
+      "input": "synthetic 64^3",
+      "median_s": 0.2896989290602505,
+      "min_s": 0.2881949229631573,
+      "times_s": [
+        0.29195758991409093,
+        0.2881949229631573,
+        0.2896989290602505
+      ],
+      "peak_rss_bytes": 145567744,
+      "baseline_rss_bytes": 72564736,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "oof",
+      "input": "synthetic 64^3",
+      "median_s": 0.09848681790754199,
+      "min_s": 0.0970635530538857,
+      "times_s": [
+        0.09932182903867215,
+        0.0970635530538857,
+        0.09848681790754199
+      ],
+      "peak_rss_bytes": 106754048,
+      "baseline_rss_bytes": 72712192,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "lee",
+      "input": "synthetic 64^3",
+      "median_s": 0.0032518149819225073,
+      "min_s": 0.0032451589358970523,
+      "times_s": [
+        0.003269231063313782,
+        0.0032518149819225073,
+        0.0032451589358970523
+      ],
+      "peak_rss_bytes": 73650176,
+      "baseline_rss_bytes": 72962048,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "palagyi",
+      "input": "synthetic 64^3",
+      "median_s": 0.02842128206975758,
+      "min_s": 0.028366290032863617,
+      "times_s": [
+        0.029834685963578522,
+        0.028366290032863617,
+        0.02842128206975758
+      ],
+      "peak_rss_bytes": 206835712,
+      "baseline_rss_bytes": 72388608,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "kline",
+      "input": "synthetic 64^3",
+      "median_s": 0.1189212299650535,
+      "min_s": 0.11889379494823515,
+      "times_s": [
+        0.11949409998487681,
+        0.11889379494823515,
+        0.1189212299650535
+      ],
+      "peak_rss_bytes": 86315008,
+      "baseline_rss_bytes": 72699904,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "otsu3d",
+      "input": "synthetic 128^3",
+      "median_s": 0.008489258005283773,
+      "min_s": 0.008482067030854523,
+      "times_s": [
+        0.00853993697091937,
+        0.008482067030854523,
+        0.008489258005283773
+      ],
+      "peak_rss_bytes": 80334848,
+      "baseline_rss_bytes": 74457088,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "frangi",
+      "input": "synthetic 128^3",
+      "median_s": 2.2781935340026394,
+      "min_s": 2.2778068860061467,
+      "times_s": [
+        2.2971096580149606,
+        2.2778068860061467,
+        2.2781935340026394
+      ],
+      "peak_rss_bytes": 629391360,
+      "baseline_rss_bytes": 74543104,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "bfrangi",
+      "input": "synthetic 128^3",
+      "median_s": 2.3430922779953107,
+      "min_s": 2.327614124980755,
+      "times_s": [
+        2.352345820982009,
+        2.3430922779953107,
+        2.327614124980755
+      ],
+      "peak_rss_bytes": 639901696,
+      "baseline_rss_bytes": 74387456,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "oof",
+      "input": "synthetic 128^3",
+      "median_s": 0.7039152000797912,
+      "min_s": 0.7028279609512538,
+      "times_s": [
+        0.7028279609512538,
+        0.7053017389262095,
+        0.7039152000797912
+      ],
+      "peak_rss_bytes": 294322176,
+      "baseline_rss_bytes": 74854400,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "lee",
+      "input": "synthetic 128^3",
+      "median_s": 0.024389514001086354,
+      "min_s": 0.02430026000365615,
+      "times_s": [
+        0.02430026000365615,
+        0.024696400039829314,
+        0.024389514001086354
+      ],
+      "peak_rss_bytes": 79372288,
+      "baseline_rss_bytes": 74719232,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "palagyi",
+      "input": "synthetic 128^3",
+      "median_s": 0.07327393803279847,
+      "min_s": 0.07318201893940568,
+      "times_s": [
+        0.07333777495659888,
+        0.07318201893940568,
+        0.07327393803279847
+      ],
+      "peak_rss_bytes": 208965632,
+      "baseline_rss_bytes": 74653696,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "kline",
+      "input": "synthetic 128^3",
+      "median_s": 2.3471365009900182,
+      "min_s": 2.3458477329695597,
+      "times_s": [
+        2.3458477329695597,
+        2.350262257969007,
+        2.3471365009900182
+      ],
+      "peak_rss_bytes": 201715712,
+      "baseline_rss_bytes": 74518528,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "otsu3d",
+      "input": "synthetic 256^3",
+      "median_s": 0.06741603999398649,
+      "min_s": 0.06698842998594046,
+      "times_s": [
+        0.06761555396951735,
+        0.06698842998594046,
+        0.06741603999398649
+      ],
+      "peak_rss_bytes": 124604416,
+      "baseline_rss_bytes": 89358336,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "frangi",
+      "input": "synthetic 256^3",
+      "median_s": 20.40174829401076,
+      "min_s": 20.312736685038544,
+      "times_s": [
+        20.312736685038544,
+        20.40174829401076,
+        20.44479722203687
+      ],
+      "peak_rss_bytes": 4463726592,
+      "baseline_rss_bytes": 89255936,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "bfrangi",
+      "input": "synthetic 256^3",
+      "median_s": 21.193501376081258,
+      "min_s": 21.1769241130678,
+      "times_s": [
+        21.193501376081258,
+        21.1769241130678,
+        21.239833430969156
+      ],
+      "peak_rss_bytes": 4354117632,
+      "baseline_rss_bytes": 89047040,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "oof",
+      "input": "synthetic 256^3",
+      "median_s": 6.134745838935487,
+      "min_s": 6.10529395902995,
+      "times_s": [
+        6.10529395902995,
+        6.134745838935487,
+        6.2148407810600474
+      ],
+      "peak_rss_bytes": 1436512256,
+      "baseline_rss_bytes": 89276416,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "lee",
+      "input": "synthetic 256^3",
+      "median_s": 0.17762922798283398,
+      "min_s": 0.17760963703040034,
+      "times_s": [
+        0.17986536491662264,
+        0.17760963703040034,
+        0.17762922798283398
+      ],
+      "peak_rss_bytes": 123543552,
+      "baseline_rss_bytes": 89227264,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "palagyi",
+      "input": "synthetic 256^3",
+      "median_s": 0.8974025460192934,
+      "min_s": 0.8938499490031973,
+      "times_s": [
+        0.8974025460192934,
+        0.8938499490031973,
+        0.9139798519900069
+      ],
+      "peak_rss_bytes": 277549056,
+      "baseline_rss_bytes": 88915968,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "kline",
+      "input": "synthetic 256^3",
+      "median_s": 31.901305860024877,
+      "min_s": 31.161585999070667,
+      "times_s": [
+        31.161585999070667,
+        31.901305860024877,
+        32.785606481018476
+      ],
+      "peak_rss_bytes": 1044627456,
+      "baseline_rss_bytes": 89444352,
+      "cpus_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}
