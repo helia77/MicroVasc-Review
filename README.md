@@ -10,7 +10,7 @@ Segmentation, skeletonization, and evaluation of 3D microvascular networks in Py
 Companion code for [Segmentation and modeling of large-scale microvascular networks: a survey](https://doi.org/10.3389/fbinf.2025.1645520) (Frontiers in Bioinformatics, 2025).
 
 <p align="center">
-  <img src="docs/overview.png" alt="Overview of the binarization, skeletonization and evaluation steps" width="100%" />
+  <img src="https://raw.githubusercontent.com/helia77/MicroVasc-Review/main/docs/overview.png" alt="Overview of the binarization, skeletonization and evaluation steps" width="100%" />
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@ The models can be rotated in 3D on the [documentation home page](https://www.hel
 | Skeletonization | Lee, Palágyi, Kline, Kerautret |
 | Evaluation | Jaccard, Dice, precision, recall, NetMets |
 
-Kerautret calls the external CDCVAM program, which must be built separately. See [Skeletonization](docs/skeleton.md).
+Kerautret calls the external CDCVAM program, which must be built separately. See [Skeletonization](https://www.helia-gohar.com/MicroVasc-Review/skeleton/).
 
 The paper evaluates these methods on KESM, LSFM, and micro-CT data.
 
@@ -99,14 +99,14 @@ The documentation is also published at https://www.helia-gohar.com/MicroVasc-Rev
 
 | Page | Contents |
 |---|---|
-| [Binarization](docs/binarize.md) | Otsu, Frangi, Beyond Frangi, OOF, CLI options, and external methods |
-| [Skeletonization](docs/skeleton.md) | Lee, Palágyi, Kline, Kerautret, CLI options, and paper settings |
-| [Metrics](docs/metrics.md) | Jaccard, Dice, precision, recall, and NetMets |
-| [Parameter optimization](docs/optimization.md) | Slurm sweeps for the Frangi and Beyond Frangi parameters |
-| [Data conversion](docs/data.md) | NWT, OBJ, OFF, NRRD, and image stack utilities |
-| [Citation](docs/citation.md) | Software and paper DOIs, BibTeX, and works that use microvasc |
+| [Binarization](https://www.helia-gohar.com/MicroVasc-Review/binarize/) | Otsu, Frangi, Beyond Frangi, OOF, CLI options, and external methods |
+| [Skeletonization](https://www.helia-gohar.com/MicroVasc-Review/skeleton/) | Lee, Palágyi, Kline, Kerautret, CLI options, and paper settings |
+| [Metrics](https://www.helia-gohar.com/MicroVasc-Review/metrics/) | Jaccard, Dice, precision, recall, and NetMets |
+| [Parameter optimization](https://www.helia-gohar.com/MicroVasc-Review/optimization/) | Slurm sweeps for the Frangi and Beyond Frangi parameters |
+| [Data conversion](https://www.helia-gohar.com/MicroVasc-Review/data/) | NWT, OBJ, OFF, NRRD, and image stack utilities |
+| [Citation](https://www.helia-gohar.com/MicroVasc-Review/citation/) | Software and paper DOIs, BibTeX, and works that use microvasc |
 
-For development setup and tests, see [CONTRIBUTING.md](CONTRIBUTING.md).
+For development setup and tests, see [CONTRIBUTING.md](https://github.com/helia77/MicroVasc-Review/blob/main/CONTRIBUTING.md).
 
 ## Data availability
 
@@ -129,12 +129,12 @@ If you use `microvasc`, please cite the [paper](https://doi.org/10.3389/fbinf.20
 }
 ```
 
-Citation metadata is also in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository".
+Citation metadata is also in [CITATION.cff](https://github.com/helia77/MicroVasc-Review/blob/main/CITATION.cff), which GitHub shows as "Cite this repository".
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](https://github.com/helia77/MicroVasc-Review/blob/main/LICENSE).
 
-`Skeletonizer.kline` is derived from poreture (BSD 3-clause). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`Skeletonizer.kline` is derived from poreture (BSD 3-clause). See [THIRD_PARTY_NOTICES.md](https://github.com/helia77/MicroVasc-Review/blob/main/THIRD_PARTY_NOTICES.md).
 
 `microvasc/_oof.py` is derived from Max W.K. Law's OOF code (BSD 3-clause), see the same file.
